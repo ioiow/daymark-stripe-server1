@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: daymark-checkout-beta
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind "0.0.0.0:${PORT}" --workers 2 'daymark:create_app()'
+    healthCheckPath: /health
+    disk:
+      name: daymark-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: DAYMARK_DB
+        value: /opt/render/project/src/data/daymark.sqlite3
+      - key: DAYMARK_STRIPE_PRICE
+        value: price_1UmEigCiXdtyd1KhZ9voLIdF
+      - key: DAYMARK_STRIPE_PORTAL
+        value: bpc_1UmEk2CiXdtyd1Kh3uJuU7BZ
+      - key: DAYMARK_TEST_INVITE
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
